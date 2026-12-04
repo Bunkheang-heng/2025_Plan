@@ -145,7 +145,7 @@ async function coachWithSeaLion(
   const model =
     process.env.SEA_LION_MODEL?.trim() ||
     process.env.SEALION_MODEL?.trim() ||
-    'aisingapore/Llama-SEA-LION-v3.5-70B-R'
+    'aisingapore/Gemma-SEA-LION-v4-27B-IT'
 
   return coachWithOpenAiCompatible(trade, account, {
     apiKey,

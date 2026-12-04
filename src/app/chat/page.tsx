@@ -435,14 +435,20 @@ export default function ChatPage() {
       const createdPlans = []
 
       for (const planData of plansData) {
+        const rawStatus = typeof planData.status === 'string' ? planData.status : 'next'
+        const status =
+          rawStatus === 'next' || rawStatus === 'in-progress' || rawStatus === 'done'
+            ? rawStatus
+            : rawStatus === 'Done'
+              ? 'done'
+              : 'next'
+
         const newPlan = {
           title: planData.title,
           description: planData.description || '',
-          priority: planData.priority || 'medium',
-          status: planData.status || 'Not Started',
-          timePeriod: planData.timePeriod || 'morning',
-          startTime: planData.startTime || '',
+          status,
           date: today,
+          planType: 'daily',
           createdAt: new Date(),
         }
 
