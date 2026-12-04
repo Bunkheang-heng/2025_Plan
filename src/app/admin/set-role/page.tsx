@@ -168,7 +168,7 @@ export default function SetRolePage() {
                   className={inputClass}
                 >
                   <option value="admin">Admin — Full Access</option>
-                  <option value="restricted">Restricted — Couple Saving only</option>
+                  <option value="restricted">Restricted — Setup only</option>
                 </select>
               </div>
 
@@ -217,7 +217,7 @@ export default function SetRolePage() {
                     className={inputClass}
                   >
                     <option value="admin">Admin — Full Access</option>
-                    <option value="restricted">Restricted — Couple Saving only</option>
+                    <option value="restricted">Restricted — Setup only</option>
                   </select>
                 </div>
 
@@ -238,7 +238,7 @@ export default function SetRolePage() {
                 <li>Go to Firebase Console → Authentication</li>
                 <li>Find the user by email and copy their UID</li>
                 <li>Paste the UID above, choose a role, and click Set Role</li>
-                <li>Restricted users can only access the Couple Saving page</li>
+                <li>Restricted users can only access the Setup page</li>
                 <li>Admin users have full access to all pages</li>
               </ol>
             </div>

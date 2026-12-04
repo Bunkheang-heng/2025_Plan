@@ -1,14 +1,14 @@
 /**
  * Utility script to set user roles
- * 
+ *
  * Usage:
  * 1. Import this function in a page or component
- * 2. Call setUserRoleForEmail('monika@example.com', 'restricted')
- * 
+ * 2. Call setUserRoleForEmail('user@example.com', 'restricted')
+ *
  * Or use in browser console:
  * import { setUserRole } from '@/utils/userRole'
  * const userId = 'USER_ID_HERE'
- * await setUserRole(userId, 'restricted', 'monika@example.com', 'Phan Chan Monika')
+ * await setUserRole(userId, 'restricted', 'user@example.com', 'User Name')
  */
 
 import { setUserRole } from './userRole'

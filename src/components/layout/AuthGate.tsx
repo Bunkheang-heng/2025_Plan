@@ -8,7 +8,7 @@ import { canAccessRoute, UserRole } from '@/utils/userRole'
 const PUBLIC_PATHS = ['/login', '/signup']
 
 function getDefaultRouteForRole(role: UserRole): string {
-  if (role === 'restricted') return '/couple_saving'
+  if (role === 'restricted') return '/setup'
   return '/'
 }
 

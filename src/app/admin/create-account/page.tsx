@@ -146,12 +146,12 @@ export default function CreateAccountPage() {
                     className="w-full px-4 py-2 bg-stone-200 border border-stone-600 rounded-lg text-stone-900 focus:outline-none focus:border-emerald-500"
                   >
                     <option value="admin">Admin (Full Access)</option>
-                    <option value="restricted">Restricted (Couple Saving Only)</option>
+                    <option value="restricted">Restricted (Setup Only)</option>
                   </select>
                   <p className="mt-1 text-xs text-stone-400">
                     {role === 'admin'
                       ? 'Admin users have full access to all pages'
-                      : 'Restricted users can only access the Couple Saving page'}
+                      : 'Restricted users can only access the Setup page'}
                   </p>
                 </div>
 
@@ -189,7 +189,7 @@ export default function CreateAccountPage() {
                 <li>Select the appropriate role:
                   <ul className="list-disc list-inside ml-6 mt-2 space-y-1">
                     <li><strong>Admin:</strong> Full access to all pages</li>
-                    <li><strong>Restricted:</strong> Only access to Couple Saving page</li>
+                    <li><strong>Restricted:</strong> Only access to Setup page</li>
                   </ul>
                 </li>
                 <li>Click "Create Account" to create the account</li>

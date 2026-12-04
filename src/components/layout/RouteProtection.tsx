@@ -32,7 +32,7 @@ export default function RouteProtection({ children }: RouteProtectionProps) {
       // Check if user can access this route
       if (!canAccessRoute(role, pathname)) {
         // Redirect to the user's allowed home
-        if (role === 'restricted') router.push('/couple_saving')
+        if (role === 'restricted') router.push('/setup')
         else router.push('/')
         return
       }
@@ -47,7 +47,7 @@ export default function RouteProtection({ children }: RouteProtectionProps) {
   useEffect(() => {
     if (!isLoading && role) {
       if (!canAccessRoute(role, pathname)) {
-        if (role === 'restricted') router.push('/couple_saving')
+        if (role === 'restricted') router.push('/setup')
         else router.push('/')
       } else {
         setIsChecking(false)

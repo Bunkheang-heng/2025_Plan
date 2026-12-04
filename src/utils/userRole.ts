@@ -91,10 +91,9 @@ export function canAccessRoute(role: UserRole, path: string): boolean {
     return true // Admins can access everything
   }
   
-  // Restricted users can only access couple saving and setup pages
+  // Restricted users can only access setup pages
   if (role === 'restricted') {
-    return path === '/couple_saving' || path.startsWith('/couple_saving')
-      || path === '/setup' || path.startsWith('/setup')
+    return path === '/setup' || path.startsWith('/setup')
   }
 
   return false

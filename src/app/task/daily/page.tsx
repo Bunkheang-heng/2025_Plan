@@ -4,7 +4,8 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { Loading } from '@/components'
 import { auth } from '../../../../firebase'
-import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from 'firebase/firestore'
+import { getFirestore, collection, query, where, getDocs } from 'firebase/firestore'
+import { isPeriodTaskDone } from '@/lib/periodTaskStatus'
 
 type Plan = {
   id: string;
@@ -44,50 +45,6 @@ export default function DailyPlans() {
     return { daysInMonth, startingDayOfWeek, year, month }
   }
 
-  const autoCompletePlans = useCallback(async (plans: Plan[], dateStr: string) => {
-    const autoCompletedIds: string[] = []
-    try {
-      const db = getFirestore()
-      const now = new Date()
-      const currentTime = now.toLocaleTimeString('en-US', { 
-        timeZone: 'Asia/Phnom_Penh',
-        hour12: false, 
-        hour: '2-digit', 
-        minute: '2-digit'
-      })
-      
-      // Get today's date in YYYY-MM-DD format using Asia/Phnom_Penh timezone
-      const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' })
-      
-      // Only auto-complete if we're viewing today's plans OR if we're viewing past plans
-      if (dateStr > today) return autoCompletedIds
-      
-      const currentHour = parseInt(currentTime.split(':')[0])
-      const currentMinute = parseInt(currentTime.split(':')[1])
-      const currentTotalMinutes = currentHour * 60 + currentMinute
-      
-      const updates: Promise<void>[] = []
-      
-      for (const plan of plans) {
-        if (plan.status !== 'Not Started' || !plan.startTime) continue
-        
-        const [planHour, planMinute] = plan.startTime.split(':').map(Number)
-        const planTotalMinutes = planHour * 60 + planMinute
-        
-        if (currentTotalMinutes > planTotalMinutes + 30) {
-          const planRef = doc(db, 'daily', plan.id)
-          updates.push(updateDoc(planRef, { status: 'Done' }))
-          autoCompletedIds.push(plan.id)
-        }
-      }
-      
-      await Promise.all(updates)
-    } catch (error) {
-      console.error('Error auto-completing plans:', error)
-    }
-    return autoCompletedIds
-  }, [])
-
   const fetchMonthData = useCallback(async (date: Date) => {
     try {
       const db = getFirestore()
@@ -125,17 +82,10 @@ export default function DailyPlans() {
         monthData[plan.date].plans.push(plan)
       })
 
-      // Auto-complete plans and calculate stats for each day
       for (const dateStr in monthData) {
         const dayData = monthData[dateStr]
-        const autoCompletedIds = await autoCompletePlans(dayData.plans, dateStr)
-        
-        dayData.plans = dayData.plans.map(plan => 
-        autoCompletedIds.includes(plan.id) ? { ...plan, status: 'Done' } : plan
-      )
-      
         dayData.totalTasks = dayData.plans.length
-        dayData.completedTasks = dayData.plans.filter(plan => plan.status === 'Done').length
+        dayData.completedTasks = dayData.plans.filter((plan) => isPeriodTaskDone(plan.status)).length
       }
       
       setState(prev => ({
@@ -147,7 +97,7 @@ export default function DailyPlans() {
       console.error('Error fetching plans:', error)
       setState(prev => ({ ...prev, isLoading: false }))
     }
-  }, [autoCompletePlans])
+  }, [])
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {

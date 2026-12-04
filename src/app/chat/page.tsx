@@ -55,16 +55,6 @@ type JarvisContext = {
       real?: { totalPnL: number; winDays: number; lossDays: number; totalTrades: number; bestDay: number; worstDay: number }
     }
   }
-  coupleSavings?: {
-    month: string
-    totalAmount: number
-    entryCount: number
-    recent: Array<{ date: string; amount: number; note?: string }>
-  }
-  businessIdeas?: {
-    total: number
-    recent: Array<{ title: string; category?: string; tags?: string[] }>
-  }
   projects?: {
     total: number
     recent: Array<{ name: string; status?: string; type?: string; deadline?: string }>
@@ -240,59 +230,6 @@ export default function ChatPage() {
         }
       }
 
-      const fetchCoupleSavings = async () => {
-        try {
-          const q = query(
-            collection(db, 'coupleSavings'),
-            where('date', '>=', startDate),
-            where('date', '<=', endDate),
-            orderBy('date', 'desc')
-          )
-          const snap = await getDocs(q)
-          const rows = snap.docs.map(d => d.data() as any)
-          const recent = rows.slice(0, 5).map(r => ({
-            date: String(r.date || ''),
-            amount: Number(r.amount) || 0,
-            note: typeof r.note === 'string' ? r.note : undefined
-          }))
-          const totalAmount = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0)
-          return { month: yyyyMm, totalAmount, entryCount: rows.length, recent }
-        } catch (e: any) {
-          // If index issues, fallback to orderBy only then filter client-side.
-          if (e?.code === 'failed-precondition' || String(e?.message || '').includes('index')) {
-            const q = query(collection(db, 'coupleSavings'), orderBy('date', 'desc'))
-            const snap = await getDocs(q)
-            const rows = snap.docs
-              .map(d => d.data() as any)
-              .filter(r => String(r.date || '') >= startDate && String(r.date || '') <= endDate)
-            const recent = rows.slice(0, 5).map(r => ({
-              date: String(r.date || ''),
-              amount: Number(r.amount) || 0,
-              note: typeof r.note === 'string' ? r.note : undefined
-            }))
-            const totalAmount = rows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0)
-            return { month: yyyyMm, totalAmount, entryCount: rows.length, recent }
-          }
-          return { month: yyyyMm, totalAmount: 0, entryCount: 0, recent: [] }
-        }
-      }
-
-      const fetchBusinessIdeas = async () => {
-        try {
-          const q = query(collection(db, 'businessIdeas'), orderBy('createdAt', 'desc'), limit(10))
-          const snap = await getDocs(q)
-          const rows = snap.docs.map(d => d.data() as any)
-          const recent = rows.slice(0, 6).map(r => ({
-            title: String(r.title || '').slice(0, 120),
-            category: typeof r.category === 'string' ? r.category : undefined,
-            tags: Array.isArray(r.tags) ? r.tags.slice(0, 6) : undefined
-          }))
-          return { total: snap.size, recent }
-        } catch {
-          return { total: 0, recent: [] }
-        }
-      }
-
       const fetchProjects = async () => {
         try {
           const q = query(collection(db, 'projects'), orderBy('createdAt', 'desc'), limit(10))
@@ -310,19 +247,15 @@ export default function ChatPage() {
         }
       }
 
-      const [funded, real, coupleSavings, businessIdeas, projects] = await Promise.all([
+      const [funded, real, projects] = await Promise.all([
         fetchPnLForAccount('funded'),
         fetchPnLForAccount('real'),
-        fetchCoupleSavings(),
-        fetchBusinessIdeas(),
         fetchProjects()
       ])
 
       return {
         user: { uid: user.uid },
         trading: { pnl: { month: yyyyMm, funded, real } },
-        coupleSavings,
-        businessIdeas,
         projects
       }
     } catch (error) {

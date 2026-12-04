@@ -20,9 +20,6 @@ function CalendarIcon() {
 function TradingIcon() {
   return <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
 }
-function HeartIcon() {
-  return <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round"><path d="M12 21C12 21 4 13.5 4 8.7A5 5 0 0112 4a5 5 0 018 4.7C20 13.5 12 21 12 21z"/></svg>
-}
 function ChatIcon() {
   return <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round"><path d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.97 9.97 0 01-4-.8L3 20l1.2-4.2A7.97 7.97 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
 }
@@ -75,15 +72,6 @@ const ALL_NAV_LINKS: NavLink[] = [
       { path: '/trading/gold_info', label: 'Gold Market Info', group: 'Market Intel' },
       { path: '/trading/charts', label: 'Live Charts', group: 'Market Intel' },
       { path: '/setup', label: 'My Setup', group: 'Trading' },
-    ],
-  },
-  {
-    label: 'Saving',
-    icon: <HeartIcon />,
-    subLinks: [
-      { path: '/personal_saving', label: 'Personal Saving' },
-      { path: '/couple_saving', label: 'Couple Saving' },
-      { path: '/business_idea', label: 'Business Idea' },
     ],
   },
   { path: '/chat', label: 'AI Chat', icon: <ChatIcon /> },

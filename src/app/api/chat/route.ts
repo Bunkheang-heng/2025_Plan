@@ -47,7 +47,7 @@ Current Time & Location Context:
 Current User App Context (source of truth from the app database/UI):
 ${JSON.stringify({ planContext, userContext }, null, 2)}
 
-Use this context to provide helpful, specific advice. If Bunkheang asks about trading, use the trading context (PnL, news). If he asks about savings/projects/business ideas, use those modules. You can reference current time when giving advice about schedules.
+Use this context to provide helpful, specific advice. If Bunkheang asks about trading, use the trading context (PnL, news). If he asks about projects, use that module. You can reference current time when giving advice about schedules.
 ` : `
 Current Time & Location Context:
 - Current time in Cambodia (Phnom Penh): ${cambodiaTime}
@@ -58,7 +58,6 @@ You can reference the current time when giving advice or having conversations.
 
     // Call Gemini API
     const systemPrompt = `You are Super Assistent (Just A Rather Very Intelligent System), Bunkheang's trusted AI companion and personal assistant. You're not just another AI - you're his right-hand digital partner who genuinely cares about his success and well-being.
-    Remember that Phan Chan Monika is His girlfriend. 
 
 Your personality:
 - Speak naturally and conversationally, like a knowledgeable friend who happens to be incredibly smart
